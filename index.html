@@ -60,11 +60,18 @@ body.coThe #banQuyen{display:none}
 body.coThe #baoTin{bottom:calc(var(--theH,170px) + 12px + env(safe-area-inset-bottom))}
 [hidden]{display:none!important}
 @media (min-width:700px){#the{left:12px;right:auto;bottom:12px;width:400px;border-radius:16px}body.coThe #cotNut{bottom:calc(24px + env(safe-area-inset-bottom))}}
+
+/* cd006: đo khoảng cách (giống ứng dụng hiện trường / chương trình chính) */
+#lopDo{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:2}
+#hopDo{position:fixed;left:10px;right:70px;top:calc(66px + env(safe-area-inset-top));max-width:440px;z-index:7;background:#fff;color:#1F2A37;border-radius:12px;padding:8px 10px;box-shadow:0 1px 6px rgba(0,0,0,.3);font-size:13px;line-height:1.4}
+#hopDo .phu{color:#5F6B7A;font-size:12px} #hopDo .doNut{display:flex;gap:8px;margin-top:6px} #hopDo .doNut button{font:inherit;padding:4px 12px;border-radius:14px;border:1px solid #C4CBD3;background:#fff;color:inherit}
+#hopDo .ic{width:15px;height:15px;vertical-align:-3px}
+#nutDo.bat{color:#1A73E8}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-dong" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol><symbol id="i-lop" viewBox="0 0 24 24"><path d="M12 3.5l8.5 4.3-8.5 4.3-8.5-4.3z"/><path d="M3.5 12l8.5 4.3 8.5-4.3"/><path d="M3.5 16.2l8.5 4.3 8.5-4.3"/></symbol><symbol id="i-vua" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/></symbol><symbol id="i-chiduong" viewBox="0 0 24 24"><path d="M4 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-thumuc" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></symbol><symbol id="i-ghichu" viewBox="0 0 24 24"><path d="M13.5 4.5H6A1.5 1.5 0 0 0 4.5 6v12A1.5 1.5 0 0 0 6 19.5h12a1.5 1.5 0 0 0 1.5-1.5v-7.5"/><path d="M17.6 3.6a1.9 1.9 0 0 1 2.7 2.7l-7.6 7.6-3.4.8.8-3.4z"/></symbol><symbol id="i-kiemtra" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol></defs></svg>
-<canvas id="c"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-dong" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol><symbol id="i-lop" viewBox="0 0 24 24"><path d="M12 3.5l8.5 4.3-8.5 4.3-8.5-4.3z"/><path d="M3.5 12l8.5 4.3 8.5-4.3"/><path d="M3.5 16.2l8.5 4.3 8.5-4.3"/></symbol><symbol id="i-vua" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6M4 20l6.5-6.5"/></symbol><symbol id="i-chiduong" viewBox="0 0 24 24"><path d="M4 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-thumuc" viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></symbol><symbol id="i-ghichu" viewBox="0 0 24 24"><path d="M13.5 4.5H6A1.5 1.5 0 0 0 4.5 6v12A1.5 1.5 0 0 0 6 19.5h12a1.5 1.5 0 0 0 1.5-1.5v-7.5"/><path d="M17.6 3.6a1.9 1.9 0 0 1 2.7 2.7l-7.6 7.6-3.4.8.8-3.4z"/></symbol><symbol id="i-kiemtra" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-thuoc" viewBox="0 0 24 24"><path d="M3.5 15.5l12-12 5 5-12 12z"/><path d="M7 12l2 2M10 9l2 2M13 6l2 2"/></symbol></defs></svg>
+<canvas id="c"></canvas><svg id="lopDo" aria-hidden="true"></svg><div id="hopDo" hidden></div>
 
 <div id="thanhTim">
   <button class="nut tron" id="nutMenu" title="Menu — mở tệp dữ liệu, hướng dẫn" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button>
@@ -76,6 +83,7 @@ body.coThe #baoTin{bottom:calc(var(--theH,170px) + 12px + env(safe-area-inset-bo
 <div id="cotNut">
   <button class="nut" id="nutLopBD" title="Lớp bản đồ — đổi nền: bản đồ / ảnh vệ tinh / không nền" aria-label="Lớp bản đồ"><svg class="ic"><use href="#i-lop"/></svg></button>
   <button class="nut" id="nutToan" title="Toàn lộ — xem hết dữ liệu" aria-label="Toàn lộ"><svg class="ic"><use href="#i-vua"/></svg></button>
+  <button class="nut" id="nutDo" title="Đo khoảng cách — chạm các điểm trên bản đồ (gần vị trí → bám vào vị trí); chạm lại điểm cuối: xong" aria-label="Đo khoảng cách"><svg class="ic"><use href="#i-thuoc"/></svg></button>
   <button class="nut" id="nutGps" title="Về vị trí của tôi — bật GPS, đưa bản đồ về chỗ đang đứng" aria-label="Về vị trí của tôi"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><circle class="loi" cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></g></svg></button>
 </div>
 <div id="lopBD" class="bang nho" hidden></div>
@@ -107,6 +115,7 @@ body.coThe #baoTin{bottom:calc(var(--theH,170px) + 12px + env(safe-area-inset-bo
     <li>Có tệp mới thì làm lại bước 2 — tệp mới thay tệp cũ.</li>
   </ol>
   <p><b>Dùng:</b> gõ tên trạm / vị trí vào ô tìm (không cần dấu, VD <i>an khanh 17</i>) → chọn → bấm <b>Gmaps</b> để Google Maps dẫn đường. Hoặc chạm vào trạm / vị trí trên bản đồ.</p>
+  <p><b>Đo khoảng cách:</b> bấm nút <b>thước</b> → chạm các điểm trên bản đồ (chạm gần trạm / vị trí thì điểm đo bám đúng vào đó) → chạm lại điểm cuối là xong. Kéo điểm để chỉnh, giữ điểm để bỏ. Cáp ngầm vẽ theo đúng tuyến (qua các điểm bẻ góc) nên đo dọc tuyến được.</p>
   <p class="phu">Nên mở trang bằng <b>Chrome</b> (Android) hoặc <b>Safari</b> (iPhone) và <b>Thêm vào màn hình chính</b> để mở nhanh như ứng dụng. Mất mạng vẫn mở được trang và xem dữ liệu; ảnh nền chỉ có ở chỗ đã xem.</p>
   <p class="phu"><b>Bảo mật:</b> tệp chỉ nằm trong máy này, trang không gửi đi đâu. Google Maps chỉ nhận toạ độ điểm đến. Không chuyển tệp ra ngoài đơn vị.</p>
 </div>
@@ -124,7 +133,7 @@ body.coThe #baoTin{bottom:calc(var(--theH,170px) + 12px + env(safe-area-inset-bo
 <div id="chuThich" hidden></div>
 <div id="banQuyen"></div>
 <input type="file" id="chonTep" accept=".json,.zip,application/json,application/zip" hidden>
-<script id="kh" type="application/json">{"ban":"cd005","ban_thu_vien":"0.46.0","tba":{"vb":"0 0 16 16","svg":"\u003crect x=\"1\" y=\"1\" width=\"14\" height=\"14\" rx=\"3.5\" fill=\"#FFFFFF\" stroke=\"#2F80ED\" stroke-width=\"1.6\"/>\u003cpath d=\"M8 4.2 L11.6 10.9 H4.4 Z\" fill=\"#2F80ED\" stroke=\"#2F80ED\" stroke-width=\"0.9\" stroke-linejoin=\"round\"/>"},"tba_chon":{"vb":"-2 -2 20 20","svg":"\u003crect x=\"-1.2\" y=\"-1.2\" width=\"18.4\" height=\"18.4\" rx=\"5\" fill=\"#FFC83D\" fill-opacity=\"0.35\"/>\u003crect x=\"1\" y=\"1\" width=\"14\" height=\"14\" rx=\"3.5\" fill=\"#FFC83D\" stroke=\"#E09B00\" stroke-width=\"1.4\"/>\u003cpath d=\"M8 4.2 L11.6 10.9 H4.4 Z\" fill=\"#1F2A37\" stroke=\"#1F2A37\" stroke-width=\"0.9\" stroke-linejoin=\"round\"/>"},"tu_cat":{"vb":"0 0 16 16","svg":"\u003crect x=\"1\" y=\"1\" width=\"14\" height=\"14\" rx=\"3.5\" fill=\"#FFFFFF\" stroke=\"#27AE60\" stroke-width=\"1.6\"/>\u003cpath d=\"M4.2 5.2 H11.8 M5 5.2 V11 M8 5.2 V11 M11 5.2 V11\" fill=\"none\" stroke=\"#27AE60\" stroke-width=\"1.3\" stroke-linecap=\"round\"/>\u003ccircle cx=\"5\" cy=\"11.2\" r=\"0.9\" fill=\"#27AE60\"/>\u003ccircle cx=\"8\" cy=\"11.2\" r=\"0.9\" fill=\"#27AE60\"/>\u003ccircle cx=\"11\" cy=\"11.2\" r=\"0.9\" fill=\"#27AE60\"/>"},"mau":{"tba":"#2F80ED","tu":"#27AE60","chon":"#FFC83D","vi_tri":"#5B6B7C"}}</script>
+<script id="kh" type="application/json">{"ban":"cd006","ban_thu_vien":"0.46.0","tba":{"vb":"0 0 16 16","svg":"\u003crect x=\"1\" y=\"1\" width=\"14\" height=\"14\" rx=\"3.5\" fill=\"#FFFFFF\" stroke=\"#2F80ED\" stroke-width=\"1.6\"/>\u003cpath d=\"M8 4.2 L11.6 10.9 H4.4 Z\" fill=\"#2F80ED\" stroke=\"#2F80ED\" stroke-width=\"0.9\" stroke-linejoin=\"round\"/>"},"tba_chon":{"vb":"-2 -2 20 20","svg":"\u003crect x=\"-1.2\" y=\"-1.2\" width=\"18.4\" height=\"18.4\" rx=\"5\" fill=\"#FFC83D\" fill-opacity=\"0.35\"/>\u003crect x=\"1\" y=\"1\" width=\"14\" height=\"14\" rx=\"3.5\" fill=\"#FFC83D\" stroke=\"#E09B00\" stroke-width=\"1.4\"/>\u003cpath d=\"M8 4.2 L11.6 10.9 H4.4 Z\" fill=\"#1F2A37\" stroke=\"#1F2A37\" stroke-width=\"0.9\" stroke-linejoin=\"round\"/>"},"tu_cat":{"vb":"0 0 16 16","svg":"\u003crect x=\"1\" y=\"1\" width=\"14\" height=\"14\" rx=\"3.5\" fill=\"#FFFFFF\" stroke=\"#27AE60\" stroke-width=\"1.6\"/>\u003cpath d=\"M4.2 5.2 H11.8 M5 5.2 V11 M8 5.2 V11 M11 5.2 V11\" fill=\"none\" stroke=\"#27AE60\" stroke-width=\"1.3\" stroke-linecap=\"round\"/>\u003ccircle cx=\"5\" cy=\"11.2\" r=\"0.9\" fill=\"#27AE60\"/>\u003ccircle cx=\"8\" cy=\"11.2\" r=\"0.9\" fill=\"#27AE60\"/>\u003ccircle cx=\"11\" cy=\"11.2\" r=\"0.9\" fill=\"#27AE60\"/>"},"mau":{"tba":"#2F80ED","tu":"#27AE60","chon":"#FFC83D","vi_tri":"#5B6B7C"}}</script>
 <script>/* trang.js — HN03Grid Chỉ đường (bản thu gọn của ứng dụng hiện trường, nhánh HIỆN TRƯỜNG; anh 12/12 11h11).
    Chỉ có: bản đồ 2D (vị trí + đường dây theo màu lộ, nền OSM / ảnh vệ tinh), tìm vị trí, GPS, nút Gmaps (chỉ gửi toạ độ đích — luật anh 03/12 20h55).
    Thao tác giống ứng dụng hiện trường (luật anh 10/12 21h49): kéo / chụm / lăn chuột; chạm chọn; chạm đúp chỗ trống = phóng tới; nhấn giữ nút ~0,5 s = chú thích.
@@ -139,18 +148,79 @@ const E = s=>String(s==null ? '' : s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'
    Giữ: toạ độ vị trí, tên, loại (cột / trạm / tủ), tên trạm, đường nối (trên không / cáp ngầm), tên + màu lộ.
    Bỏ: mã HN03 (anh 12/12 11h36 "bỏ mã HN03 đi"), sơ đồ trạm / cột, thiết bị, thuộc tính, mã TSCĐ, số chế tạo, mẫu 3D, cấu hình trạm, hướng.
    Định dạng ra (anh DUYỆT 12/12 11h36): {loai_tep:'du_lieu_chi_duong', phien_ban:1, tao_luc, nguon_goi, nguon_tao_luc, so_lo, so_vi_tri, lat0, lng0, KY,
-     lo:[{ten, mau:[r,g,b], vt:[[x, y, ten, loai(0 cột · 1 trạm · 2 tủ / RMU), ten_tram?]], kn:[[a, b, ngam?]]}]}  — x, y = mét Đông / Bắc so với (lat0, lng0), như tệp gốc. */
+     lo:[{ten, mau:[r,g,b], vt:[[x, y, ten, loai(0 cột · 1 trạm · 2 tủ / RMU), ten_tram?]], kn:[[a, b, ngam?, uon?]]}]}  — x, y = mét Đông / Bắc so với (lat0, lng0), như tệp gốc.
+   cd006 (anh 19/12 duyệt, sổ dòng 79): cáp ngầm có điểm bẻ góc → kn = [a, b, 1, uon] (uon = [x1, y1, x2, y2, …] từ đầu a sang b, 0,1 m; KHÔNG mang mã kết nối / chiều dài). Tệp cũ / không điểm: như cũ. */
 function thuGon(o){
   if(!o || o.loai_tep!=='du_lieu_hien_truong' || !o.du_lieu || !Array.isArray(o.du_lieu.ds)) throw new Error('không phải tệp dữ liệu hiện trường');
   const d = o.du_lieu, r1 = x=>Math.round(x*10)/10;
   const lo = d.ds.map(c=>({ten: c.lo, mau: c.mauLo || [90, 90, 90],
     vt: (c.vt || []).map(v=>{ const k = v.tba ? 1 : (v.dem && v.dem.tu_rmu) ? 2 : 0, a = [r1(v.x), r1(v.y), v.ten || '', k];
       if(v.tba && v.tba.ten && v.tba.ten!==v.ten) a.push(v.tba.ten); return a; }),
-    kn: (c.kn || []).map(k=>k[2] ? [k[0], k[1], 1] : [k[0], k[1]])}));
+    kn: (c.kn || []).map(k=>k[2] ? (Array.isArray(k[4]) && k[4].length >= 2 ? [k[0], k[1], 1, k[4].map(r1)] : [k[0], k[1], 1]) : [k[0], k[1]])}));
   return {loai_tep: 'du_lieu_chi_duong', phien_ban: 1, tao_luc: new Date().toISOString(), nguon_goi: o.nguon_goi || '', nguon_tao_luc: o.tao_luc || '',
     so_lo: lo.length, so_vi_tri: lo.reduce((n, c)=>n + c.vt.length, 0), lat0: d.lat0, lng0: d.lng0, KY: d.KY || 111320, lo};
 }
 
+
+/* 00_do_khoang_cach.js (ht050 / cd006 — anh 19/12 15h17 "thêm công cụ đo khoảng cách cho hiện trường với chỉ đường, chương trình chính có rồi").
+   MỘT tệp cho cả ứng dụng hiện trường (nối vào <script> như mọi tệp trang/NN_*.js) và trang Chỉ đường (tao_chi_duong.js chép nguyên tệp này) — 1 việc 1 chỗ.
+   Làm GIỐNG công cụ Đo của chương trình chính (435_do_khoang_cach.js, lan211; nút biểu tượng `thuoc`): chạm các điểm trên bản đồ, chạm gần 1 vị trí → bám đúng
+   toạ độ vị trí đó; đường đo viền tối 4 px gạch 8 6 + lõi vàng #F2B544 2 px; điểm tròn trắng viền #0B2436; nhãn cộng dồn từng điểm ("Bắt đầu" ở điểm đầu);
+   hộp "Đo khoảng cách · tổng … · n điểm" + Xoá / Tắt; chạm lại điểm cuối (hoặc Enter) = xong; đã xong mà chạm tiếp = đo lần mới; kéo điểm để chỉnh;
+   hướng dẫn + tổng chỉ ở hộp (không thông báo nổi khi bật / xong — trên điện thoại đè lên hộp); bỏ điểm: chuột phải vào điểm (máy tính) / GIỮ ~0,6 s trên điểm (màn cảm ứng — tương đương chuột phải); Backspace bỏ điểm cuối; Esc / bấm lại nút = tắt.
+   Khoảng cách: haversine theo lat / lng (như 435) — trang đưa hàm đổi toạ độ cục bộ → lat / lng. Chỉ đo, không ghi gì vào dữ liệu / mục hiện trường.
+   Trang đưa vào (o): man(x, y) → [X, Y] màn hình | null · dat(X, Y) → [x, y] mặt đất | null · gan(X, Y, cham) → [x, y] của vị trí gần | null ·
+     ll(x, y) → {lat, lng} · hen() vẽ lại · bao(chữ) · hop (phần tử hộp) · nut (nút Đo) · ic(tên) → chuỗi biểu tượng. */
+function taoDoKhoangCach(o){
+  const D = {bat: false, diem: [], xong: false, keo: null};
+  const hav = (a, b)=>{ const R = 6371008.8, r = x=>x*Math.PI/180, dLat = r(b.lat - a.lat), dLng = r(b.lng - a.lng);
+    const h = Math.sin(dLat/2)**2 + Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLng/2)**2; return 2*R*Math.asin(Math.min(1, Math.sqrt(h))); };
+  const dinhDang = m=>m >= 1000 ? (m/1000).toLocaleString('vi', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' km' : (m < 100 ? m.toLocaleString('vi', {maximumFractionDigits: 1}) : Math.round(m).toLocaleString('vi')) + ' m';
+  const kc = (p, q)=>hav(o.ll(p[0], p[1]), o.ll(q[0], q[1]));
+  const tong = ()=>{ let t = 0; for(let i=1; i<D.diem.length; i++) t += kc(D.diem[i-1], D.diem[i]); return t; };
+  function bat(b){ D.bat = !!b; D.diem = []; D.xong = false; D.keo = null; if(o.nut) o.nut.classList.toggle('bat', D.bat);
+    veHop(); o.hen(); }
+  function ketThuc(){ if(!D.bat || D.diem.length < 2){ return; } D.xong = true; veHop(); o.hen(); }   // hộp đã ghi tổng + "đã xong" (thông báo nổi trên điện thoại đè lên hộp)
+  function bo(i){ if(i < 0 || i >= D.diem.length) return; D.diem.splice(i, 1); if(D.diem.length < 2) D.xong = false; veHop(); o.hen(); }
+  const gan = (X, Y, r)=>{ let tot = r, ra = -1; D.diem.forEach((p, i)=>{ const c = o.man(p[0], p[1]); if(!c) return; const d = Math.hypot(c[0] - X, c[1] - Y); if(d <= tot){ tot = d; ra = i; } }); return ra; };
+  // chạm (không kéo) trên bản đồ khi đang đo; trả true = đã dùng lần chạm
+  function cham(X, Y, laCham){ if(!D.bat) return false;
+    if(D.xong){ D.diem = []; D.xong = false; }
+    else if(D.diem.length >= 2){ const c = o.man(...D.diem[D.diem.length - 1]); if(c && Math.hypot(c[0] - X, c[1] - Y) <= (laCham ? 18 : 10)){ ketThuc(); return true; } }
+    const p = o.gan(X, Y, laCham) || o.dat(X, Y); if(!p) return true;
+    D.diem.push([p[0], p[1]]); veHop(); o.hen(); return true; }
+  // nhấn xuống: trúng 1 điểm đo → bắt đầu kéo điểm (giữ lâu = bỏ điểm); trả true = trang không xử lý tiếp (không dời bản đồ)
+  function xuong(X, Y, laCham){ if(!D.bat) return false; const i = gan(X, Y, laCham ? 20 : 9); if(i < 0) return false;
+    D.keo = {i, X, Y, di: 0, giu: laCham ? setTimeout(()=>{ if(D.keo && D.keo.di < 8){ const k = D.keo.i; D.keo = null; bo(k); o.bao('Đã bỏ điểm đo.'); } }, 600) : 0}; return true; }
+  function di(X, Y){ const k = D.keo; if(!k) return false; k.di += Math.abs(X - k.X) + Math.abs(Y - k.Y); k.X = X; k.Y = Y;
+    if(k.di >= 8){ clearTimeout(k.giu); const p = o.dat(X, Y); if(p){ D.diem[k.i] = [p[0], p[1]]; veHop(); o.hen(); } } return true; }
+  function nha(){ const k = D.keo; if(!k) return false; clearTimeout(k.giu); D.keo = null;
+    if(k.di < 8 && k.i===D.diem.length - 1 && D.diem.length >= 2 && !D.xong) ketThuc();   // chạm vào điểm cuối = xong (như 435)
+    else if(k.di >= 8){ const c = o.man(...D.diem[k.i]), p = c && o.gan(c[0], c[1], false); if(p){ D.diem[k.i] = [p[0], p[1]]; veHop(); o.hen(); } }   // thả gần vị trí → bám
+    return true; }
+  function chuotPhai(X, Y){ if(!D.bat) return false; const i = gan(X, Y, 9); if(i < 0) return false; bo(i); return true; }
+  // SVG lớp phủ (trang ghép vào lớp SVG của mình, toạ độ màn hình)
+  function svg(){ if(!D.bat || !D.diem.length) return ''; const P = D.diem.map(p=>o.man(p[0], p[1])), f = x=>x.toFixed(1); let s = '';
+    const dd = []; for(let i=0; i<P.length; i++) if(P[i]) dd.push(P[i]);
+    if(dd.length >= 2){ const d = 'M' + dd.map(c=>f(c[0]) + ' ' + f(c[1])).join('L');
+      s += '<path d="' + d + '" fill="none" stroke="#0B2436" stroke-opacity=".9" stroke-width="4" stroke-dasharray="8 6" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="#F2B544" stroke-width="2" stroke-linejoin="round"/>'; }
+    let cd = 0; P.forEach((c, i)=>{ if(i) cd += kc(D.diem[i-1], D.diem[i]); if(!c) return; const t = i ? dinhDang(cd) : 'Bắt đầu';
+      s += '<circle class="doDiem" cx="' + f(c[0]) + '" cy="' + f(c[1]) + '" r="6" fill="#fff" stroke="#0B2436" stroke-width="2.5"/>'
+        + '<text x="' + f(c[0] + 11) + '" y="' + f(c[1] + 4) + '" font-size="12" font-weight="600" fill="#0B2436" stroke="#fff" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">' + t + '</text>'; });
+    return s; }
+  function veHop(){ const h = o.hop; if(!h) return; if(!D.bat){ h.hidden = true; return; } h.hidden = false;
+    h.innerHTML = '<div><b>' + o.ic('thuoc') + ' Đo khoảng cách</b> · tổng <b class="doTong">' + dinhDang(tong()) + '</b> · ' + D.diem.length + ' điểm' + (D.xong ? ' · <i>đã xong</i>' : '') + '</div>'
+      + '<div class="phu">' + (D.xong ? 'Chạm bản đồ để đo lại' : 'Chạm thêm điểm · chạm lại điểm cuối: xong') + ' · kéo điểm để chỉnh · giữ điểm: bỏ</div>'
+      + '<div class="doNut"><button type="button" data-do="xoa">Xoá</button><button type="button" data-do="tat">Tắt</button></div>';
+    h.querySelector('[data-do="xoa"]').onclick = ev=>{ ev.stopPropagation(); D.diem = []; D.xong = false; veHop(); o.hen(); };
+    h.querySelector('[data-do="tat"]').onclick = ev=>{ ev.stopPropagation(); bat(false); }; }
+  if(o.nut) o.nut.addEventListener('click', ()=>bat(!D.bat));
+  document.addEventListener('keydown', ev=>{ if(!D.bat || ['INPUT', 'TEXTAREA', 'SELECT'].includes((document.activeElement||{}).tagName)) return;
+    if(ev.key==='Escape'){ bat(false); ev.stopImmediatePropagation(); ev.preventDefault(); }
+    else if(ev.key==='Enter'){ ketThuc(); ev.preventDefault(); }
+    else if(ev.key==='Backspace' && D.diem.length){ bo(D.diem.length - 1); ev.preventDefault(); } }, true);
+  return {get bat(){ return D.bat; }, get keo(){ return !!D.keo; }, D, batTat: bat, cham, xuong, di, nha, chuotPhai, svg, tong, dinhDang, ketThuc};
+}
 
 $('banTrang').textContent = KH.ban + ' · thư viện ' + KH.ban_thu_vien;
 
@@ -182,7 +252,7 @@ function napDL(d){ DL = d; VT = []; KN = []; KX = 111320*Math.cos(d.lat0*Math.PI
   d.lo.forEach((c, li)=>{ const o = VT.length;
     c.vt.forEach(a=>{ if(typeof a[3]==='string') a = [a[0], a[1], a[2], a[4], a[5]];   /* tệp cd001 cũ còn cột mã: bỏ qua mã */
       VT.push({x: a[0], y: a[1], ten: a[2], k: a[3] || 0, tram: a[4] || '', li, s: boDau([a[4], a[2], c.ten].filter(Boolean).join(' '))}); });
-    c.kn.forEach(k=>KN.push([k[0] + o, k[1] + o, k[2] ? 1 : 0, li])); });
+    c.kn.forEach(k=>KN.push([k[0] + o, k[1] + o, k[2] ? 1 : 0, li, k[2] && Array.isArray(k[3]) && k[3].length >= 2 ? k[3] : null])); });   /* cd006: cáp ngầm qua điểm bẻ góc */
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; VT.forEach(v=>{ x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); });
   HOP = VT.length ? [x0, y0, x1, y1] : null; chon = -1; anThe(); $('choTrong').hidden = true; capNhatTtTep(); }
 const tenVT = v=>v.tram || v.ten || 'Vị trí';
@@ -197,6 +267,7 @@ const S_MIN = 0.0005, S_MAX = 40;
 function datS(s, X, Y){ s = Math.max(S_MIN, Math.min(S_MAX, s)); if(X==null){ V.s = s; return; } const p = vaoTG(X, Y); V.s = s; V.cx = p[0] - (X - W/2)/s; V.cy = p[1] + (Y - H/2)/s; }
 function vuaHop(h, bien){ if(!h) return; const dx = Math.max(60, h[2] - h[0]), dy = Math.max(60, h[3] - h[1]); V.cx = (h[0] + h[2])/2; V.cy = (h[1] + h[3])/2; const duoi = document.body.classList.contains('coThe') && W < 700 ? $('the').offsetHeight : 0; V.s = Math.max(S_MIN, Math.min(S_MAX, Math.min((W - 2*bien)/dx, (H - 2*bien - 70 - duoi)/dy))); V.cy -= duoi/2/V.s; hen(); }
 function coMan(){ DPR = Math.min(window.devicePixelRatio || 1, 3); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR); hen(); }
+var DOKC = null, veDoK = '';   // cd006 — đo khoảng cách (tạo sau khi có các hàm bản đồ)
 let henId = 0; function hen(){ if(!henId) henId = requestAnimationFrame(()=>{ henId = 0; ve(); }); }
 let hnLuu = 0; function luuNhin(){ clearTimeout(hnLuu); hnLuu = setTimeout(()=>nho.ghi('nhin', JSON.stringify([V.cx, V.cy, V.s])), 400); }
 
@@ -240,8 +311,9 @@ function ve(){ const c = cx2; c.setTransform(DPR, 0, 0, DPR, 0, 0); c.fillStyle 
   for(let i=0;i<VT.length;i++){ const v = VT[i]; P[i] = raMan(v.x, v.y); }
   const trong = q=>q[0] > -bien && q[0] < W + bien && q[1] > -bien && q[1] < H + bien;
   // đường dây: viền tối 5 px dưới, lõi màu lộ 3 px; cáp ngầm lõi gạch 12 4 (như ứng dụng hiện trường)
-  const nhom = new Map(); for(const k of KN){ const p = P[k[0]], q = P[k[1]]; if(Math.max(p[0], q[0]) < -bien || Math.min(p[0], q[0]) > W + bien || Math.max(p[1], q[1]) < -bien || Math.min(p[1], q[1]) > H + bien) continue;
-    const kk = k[3]*2 + k[2]; let a = nhom.get(kk); if(!a) nhom.set(kk, a = []); a.push(p, q); }
+  const nhom = new Map(); for(const k of KN){ const ds = [P[k[0]]]; if(k[4]) for(let j=0; j+1<k[4].length; j+=2) ds.push(raMan(k[4][j], k[4][j+1])); ds.push(P[k[1]]);   /* cd006: đoạn qua điểm bẻ góc */
+    if(Math.max(...ds.map(q=>q[0])) < -bien || Math.min(...ds.map(q=>q[0])) > W + bien || Math.max(...ds.map(q=>q[1])) < -bien || Math.min(...ds.map(q=>q[1])) > H + bien) continue;
+    const kk = k[3]*2 + k[2]; let a = nhom.get(kk); if(!a) nhom.set(kk, a = []); for(let j=0; j+1<ds.length; j++) a.push(ds[j], ds[j+1]); }
   c.lineCap = 'round'; c.lineJoin = 'round';
   c.strokeStyle = 'rgba(29,39,51,.85)'; c.lineWidth = 5; c.setLineDash([]); c.beginPath(); nhom.forEach(a=>{ for(let i=0;i<a.length;i+=2){ c.moveTo(a[i][0], a[i][1]); c.lineTo(a[i+1][0], a[i+1][1]); } }); c.stroke();
   nhom.forEach((a, kk)=>{ const li = kk >> 1, ng = kk & 1, m = DL.lo[li].mau; c.strokeStyle = 'rgb(' + m.join(',') + ')'; c.lineWidth = 3; c.lineCap = ng ? 'butt' : 'round'; c.setLineDash(ng ? [12, 4] : []);
@@ -274,6 +346,7 @@ function ve(){ const c = cx2; c.setTransform(DPR, 0, 0, DPR, 0, 0); c.fillStyle 
   { const m = 90/V.s, mu = Math.pow(10, Math.floor(Math.log10(m))), L = [1, 2, 5].map(k=>k*mu).filter(x=>x <= m).pop() || mu, w = L*V.s, x0 = 12, y0 = H - 30;
     c.fillStyle = 'rgba(255,255,255,.75)'; c.fillRect(x0 - 4, y0 - 15, w + 8, 21); c.strokeStyle = '#3C4043'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x0, y0 - 5); c.lineTo(x0, y0); c.lineTo(x0 + w, y0); c.lineTo(x0 + w, y0 - 5); c.stroke();
     c.font = '11px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif'; c.fillStyle = '#3C4043'; c.textAlign = 'right'; c.textBaseline = 'alphabetic'; c.fillText(L >= 1000 ? L/1000 + ' km' : L + ' m', x0 + w - 2, y0 - 4); }
+  { const sv = DOKC ? DOKC.svg() : ''; if(sv!==veDoK){ $('lopDo').innerHTML = sv; veDoK = sv; } }   // cd006: đường đo khoảng cách (lớp SVG trên canvas)
   luuNhin(); }
 
 // ---- thẻ vị trí đang chọn + Gmaps ----
@@ -359,20 +432,27 @@ let hnBao = 0; function bao(t, ms){ const el = $('baoTin'); el.textContent = t; 
 const CHAM = new Map(); let chum = null, keo = null, chamTruoc = null;
 function timGan(X, Y, cham){ const ng = cham ? 22 : 12; let tot = ng, ra = -1; for(const d of DA_VE){ const k = Math.hypot(d[1] - X, d[2] - Y) - (VT[d[0]].k ? 4 : 0); if(k < tot){ tot = k; ra = d[0]; } } return ra; }
 cv.addEventListener('pointerdown', e=>{ cv.setPointerCapture(e.pointerId); CHAM.set(e.pointerId, [e.clientX, e.clientY]); $('kqTim').hidden = true; $('lopBD').hidden = true; $('ngan').hidden = true; if(document.activeElement===$('oTim')) $('oTim').blur();
+  if(CHAM.size===1 && DOKC && DOKC.xuong(e.clientX, e.clientY, e.pointerType!=='mouse')){ keo = {doKC: true, di: 0}; chum = null; return; }   /* cd006: trúng điểm đo → kéo / giữ điểm */
   if(CHAM.size===1){ keo = {x: e.clientX, y: e.clientY, t: performance.now(), di: 0}; chum = null; }
   else if(CHAM.size===2){ const [a, b] = [...CHAM.values()]; chum = {d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, s: V.s, m: vaoTG((a[0] + b[0])/2, (a[1] + b[1])/2)}; keo = null; } });
 cv.addEventListener('pointermove', e=>{ if(!CHAM.has(e.pointerId)) return; const cu = CHAM.get(e.pointerId); CHAM.set(e.pointerId, [e.clientX, e.clientY]);
   if(chum && CHAM.size>=2){ const [a, b] = [...CHAM.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, mx = (a[0] + b[0])/2, my = (a[1] + b[1])/2;
     V.s = Math.max(S_MIN, Math.min(S_MAX, chum.s*d/chum.d)); V.cx = chum.m[0] - (mx - W/2)/V.s; V.cy = chum.m[1] + (my - H/2)/V.s; hen(); return; }
+  if(keo && keo.doKC){ DOKC.di(e.clientX, e.clientY); return; }
   if(keo){ const dx = e.clientX - cu[0], dy = e.clientY - cu[1]; keo.di += Math.abs(dx) + Math.abs(dy); V.cx -= dx/V.s; V.cy += dy/V.s; hen(); } });
-function nhac(e){ if(!CHAM.has(e.pointerId)) return; CHAM.delete(e.pointerId);
+function nhac(e){ if(!CHAM.has(e.pointerId)) return; CHAM.delete(e.pointerId); if(keo && keo.doKC){ DOKC.nha(); keo = null; return; }
   if(keo && e.type==='pointerup' && keo.di < 10 && performance.now() - keo.t < 500){ const X = e.clientX, Y = e.clientY, cham = e.pointerType!=='mouse', i = timGan(X, Y, cham), bay = performance.now();
-    if(chamTruoc && bay - chamTruoc.t < 350 && Math.hypot(X - chamTruoc.x, Y - chamTruoc.y) < 30 && i<0){ datS(V.s*2, X, Y); chamTruoc = null; hen(); }   // chạm đúp chỗ trống -> phóng tới
+    if(DOKC && DOKC.bat){ DOKC.cham(X, Y, cham); chamTruoc = null; }   /* cd006: đang đo → chạm = thêm điểm đo */
+    else if(chamTruoc && bay - chamTruoc.t < 350 && Math.hypot(X - chamTruoc.x, Y - chamTruoc.y) < 30 && i<0){ datS(V.s*2, X, Y); chamTruoc = null; hen(); }   // chạm đúp chỗ trống -> phóng tới
     else { chamTruoc = {t: bay, x: X, y: Y}; chonVT(i); } }
   if(CHAM.size<2) chum = null; if(CHAM.size===1){ const p = [...CHAM.values()][0]; keo = {x: p[0], y: p[1], t: 0, di: 99}; } else if(!CHAM.size) keo = null; }
 cv.addEventListener('pointerup', nhac); cv.addEventListener('pointercancel', nhac);
 cv.addEventListener('wheel', e=>{ e.preventDefault(); datS(V.s*Math.exp(-e.deltaY*(e.deltaMode ? 0.05 : 0.0015)), e.clientX, e.clientY); hen(); }, {passive: false});
 cv.addEventListener('dblclick', e=>e.preventDefault());
+cv.addEventListener('contextmenu', e=>{ if(DOKC && DOKC.bat){ e.preventDefault(); DOKC.chuotPhai(e.clientX, e.clientY); } });   // cd006: chuột phải vào điểm đo = bỏ
+DOKC = taoDoKhoangCach({man: (x, y)=>raMan(x, y), dat: (X, Y)=>vaoTG(X, Y), gan: (X, Y, cham)=>{ const i = timGan(X, Y, cham); return i >= 0 ? [VT[i].x, VT[i].y] : null; },
+  ll: (x, y)=>veLL(x, y), hen, bao: t=>bao(t, 2500), hop: $('hopDo'), nut: $('nutDo'), ic: n=>'<svg class="ic" aria-hidden="true"><use href="#i-' + n + '"/></svg>'});
+window.CD_DO = DOKC;   // cho bộ thử
 addEventListener('keydown', e=>{ if(e.key==='Escape'){ if(!$('huongDan').hidden) $('huongDan').hidden = true; else if(chon>=0) chonVT(-1); } });
 addEventListener('resize', ()=>{ coMan(); if(chon>=0) document.body.style.setProperty('--theH', $('the').offsetHeight + 'px'); });
 
